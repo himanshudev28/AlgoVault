@@ -117,6 +117,17 @@ Once imported, every sheet gets the full tracker treatment — status, notes, st
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U["Student / Learner"] --> NEXT["Next.js 16 App Router"]
+    NEXT --> CLERK["Clerk Authentication"]
+    NEXT --> DB["Neon Postgres (215 Problems · SM-2 State)"]
+    NEXT --> AI["Groq AI (Hints & Mock Interviews)"]
+    NEXT --> RUN["In-Browser Code Runner & Visualizers"]
+```
+
 ## Getting Started
 
 ### Prerequisites
@@ -166,7 +177,8 @@ npm run dev
 
 ---
 
-## Project Structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
@@ -218,9 +230,13 @@ src/
     └── useSheets.ts         # Sheets state hook
 ```
 
+</details>
+
+
 ---
 
-## Database Schema
+<details>
+<summary><b>Database schema</b></summary>
 
 ```
 progress          — per-user, per-question: status, notes, code, SM-2 fields
@@ -230,14 +246,21 @@ sheets            — user-created/imported sheet metadata
 custom_questions  — questions belonging to a sheet (ids start at 100 000)
 ```
 
+</details>
+
+
 ---
 
-## Notes
+<details>
+<summary><b>Notes & contributing</b></summary>
 
 - Problem **statements** are not hosted — every problem links to LeetCode/GFG (copyright).
 - Auth is **Clerk**: email/password + Google one-click sign-in. For production, create a Clerk production instance with your own OAuth credentials.
 - The Bhaiya Sheets import fetches directly from public Google Sheets CSV exports — no scraping.
 - All imported sheet data is stored in **your** account's database rows — fully portable.
+
+</details>
+
 
 ---
 
